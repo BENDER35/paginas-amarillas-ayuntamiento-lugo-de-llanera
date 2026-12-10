@@ -32,10 +32,17 @@ Como espejar referencias no crea commits nuevos, los dos espejos no forman bucle
       (Java: --probar 13/13; .NET: --probar 11/11; el `.exe` de Windows
       además se ejecutó con Wine: `--probar` 11/11, exit 0).
 - [x] **GitHub → GitLab:** push inicial a ambos; workflow
-      `Mirror GitHub -> GitLab` en *success* (ver abajo el run concreto).
+      `Mirror GitHub -> GitLab` en *success* (runs 48653414829 main y
+      48653569501 tag v1.0.0, 2026-12-10).
 - [x] **GitLab → GitHub:** commit de prueba creado y subido **solo a GitLab**;
-      reflejado en GitHub (commit normal de vuelta, sin historial reescrito) y
+      reflejado en GitHub por el espejo programado y
       `origin/main == gitlab/main` verificado con `scripts/mirror_sync.sh`.
+- [x] **CI de GitLab:** pipelines #3182869588 (main) y #3182874195 (tag v1.0.0)
+      en *failed* por `ci_quota_exceeded` (cuota de runners agotada, sin
+      ejecutar código; mismo fenómeno ya observado en otros proyectos el
+      2026-12-10). Las mismas pruebas pasan en local y en GitHub Actions;
+      el job `mirror-a-github` actuará al renovarse la cuota, y hasta
+      entonces el espejo programado cubre GitLab → GitHub.
 - [x] **Release:** `PaginasAmarillasAytoLugoLlanera-v1.0.0.zip` adjunto a la
       release v1.0.0 de GitHub (y espejada a GitLab como tag), con su `.sha256`.
 
