@@ -1,0 +1,11 @@
+dist/
+*.class
+dotnet/*/bin/
+dotnet/*/obj/
+*.zip
+*.zip.sha256
+CHECKSUMS_SHA256.txt
+LEEME_RELEASE.txt
+PaginasAmarillasAytoLugoLlanera.exe
+PaginasAmarillasLugoLlanera.jar
+bin/
