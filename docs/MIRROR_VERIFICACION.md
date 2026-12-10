@@ -34,9 +34,11 @@ Como espejar referencias no crea commits nuevos, los dos espejos no forman bucle
 - [x] **GitHub → GitLab:** push inicial a ambos; workflow
       `Mirror GitHub -> GitLab` en *success* (runs 48653414829 main y
       48653569501 tag v1.0.0, 2026-12-10).
-- [x] **GitLab → GitHub:** commit de prueba creado y subido **solo a GitLab**;
-      reflejado en GitHub por el espejo programado y
-      `origin/main == gitlab/main` verificado con `scripts/mirror_sync.sh`.
+- [x] **GitLab → GitHub:** commit `1b63346` creado y subido **solo a GitLab**;
+      el espejo programado (run 48653729098, *success*, lanzado con
+      `workflow_dispatch`) lo reflejó en GitHub:
+      `origin/main == gitlab/main == 1b63346`, confirmado además por
+      `scripts/mirror_sync.sh` («Ya están sincronizados»).
 - [x] **CI de GitLab:** pipelines #3182869588 (main) y #3182874195 (tag v1.0.0)
       en *failed* por `ci_quota_exceeded` (cuota de runners agotada, sin
       ejecutar código; mismo fenómeno ya observado en otros proyectos el
